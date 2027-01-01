@@ -107,4 +107,4 @@ Prioritize enhancements using actual usage, support feedback, and operational ev
 
 ## Current implementation status
 
-Phase 1 is partially complete. The application, public pages, checks, environment parsing and migration directory are present. Supabase SSR clients, session refresh and a reproducible local migration setup remain outstanding. No migrations have been applied. Phases 2–7 remain future work.
+Phase 1 is partially complete. The application, public pages, checks, environment parsing and migration directory are present. The pinned local CLI and migration configuration are present. Local replay verification requires a container runtime. Supabase SSR clients and session refresh remain outstanding. No migrations have been applied. Phases 2–7 remain future work.

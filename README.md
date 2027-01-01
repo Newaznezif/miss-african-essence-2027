@@ -4,7 +4,7 @@ A modular Next.js application for the Miss African Essence 2027 event.
 
 ## Current state
 
-The application includes public information pages, responsive navigation, shared presentation components, public environment validation, unit tests and CI. Portal, administration, scanner and registration pages are informational placeholders. Supabase packages are installed; session integration remains outstanding.
+The application includes public information pages, responsive navigation, shared presentation components, public environment validation, unit tests and CI. Portal, administration, scanner and registration pages are informational placeholders. The local Supabase CLI configuration is present. Session integration remains outstanding.
 
 No participant data is collected. Event details and application requirements await organizer confirmation.
 

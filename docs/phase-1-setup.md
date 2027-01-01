@@ -27,9 +27,42 @@ GitHub Actions runs these checks on pull requests and pushes to main.
 
 The Supabase packages are installed and the example environment lists the project URL and publishable key. Browser and server clients and the Next.js session-refresh proxy are not implemented. No authentication workflows or database schema are active.
 
-## Migration workflow
+## Local migration workflow
 
-The repository reserves `supabase/migrations/` for versioned SQL. No migrations have been created or applied. A local Supabase CLI configuration and development project still need to be established before migrations can be run reproducibly. Once approved, record the CLI version and local setup here, add each migration as a versioned file, and verify changes against a disposable local database before review. Production changes require a separate approved process.
+The Supabase CLI is pinned as a development dependency. Install dependencies with
+`npm ci` and install and start Docker Desktop or another Docker-compatible
+container runtime. The first startup downloads container images.
+
+From the repository root:
+
+```sh
+npx supabase --version
+npx supabase start
+npx supabase status
+```
+
+The committed `supabase/config.jsonc` defines the local project. No application
+migrations or seed data exist in Phase 1. When a future migration is approved,
+create a timestamped file with `npx supabase migration new <name>`, edit the
+generated SQL, and review it before applying it locally.
+
+```sh
+npx supabase migration up --local
+npx supabase migration list --local
+```
+
+To verify a fresh replay, run the following only on the disposable local
+database. Reset discards local database changes and data.
+
+```sh
+npx supabase db reset --local
+npx supabase migration list --local
+npx supabase stop
+```
+
+With no migrations, the migration list should have no application versions.
+This workflow does not require linking a hosted project. Do not use remote
+targets for local verification.
 
 ## Scope
 
