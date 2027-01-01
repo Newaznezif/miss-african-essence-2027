@@ -67,3 +67,7 @@ targets for local verification.
 ## Scope
 
 Portal, administration, scanner and registration pages are informational placeholders. No participant information is collected. Event dates, venue, official description and application requirements await organizer confirmation.
+
+## Verification status
+
+The pinned CLI validated supabase/config.jsonc locally. Local startup could not run because Docker/Podman was unavailable. The separate CI job attempts startup, status, local reset and migration listing on Ubuntu. Its result must be checked on the pull request. This verifies an empty baseline until application migrations are approved.
