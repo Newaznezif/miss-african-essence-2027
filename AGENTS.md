@@ -5,6 +5,7 @@ These rules apply to all AI coding agents and contributors working in this repos
 ## 1. Read before changing
 
 Before implementing a feature, read:
+
 - `SPEC.md`
 - `docs/architecture.md`
 - `docs/requirements.md`
@@ -58,6 +59,7 @@ If instructions conflict, stop and report the conflict rather than silently choo
 ## 6. Testing and quality
 
 For each change:
+
 1. Add or update unit tests for business rules.
 2. Add integration tests for database behavior and authorization where practical.
 3. Add end-to-end tests for critical user journeys.
@@ -78,6 +80,7 @@ Never claim a check passed unless it was actually run and passed.
 ## 8. Completion report
 
 At the end of a task, summarize:
+
 - What changed
 - Files added or modified
 - Tests and checks run, with outcomes

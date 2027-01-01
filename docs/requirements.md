@@ -3,12 +3,14 @@
 ## 1. Functional requirements
 
 ### Public website
+
 - FR-PUB-01: Visitors can view confirmed event information without signing in.
 - FR-PUB-02: Staff can publish and unpublish approved announcements and FAQs.
 - FR-PUB-03: Delegate profiles are publicly visible only after explicit approval for publication.
 - FR-PUB-04: Public pages must not expose private application data or document storage paths.
 
 ### Authentication and participant portal
+
 - FR-AUTH-01: Applicants can create an account and verify their email.
 - FR-AUTH-02: Users can sign in and securely recover account access.
 - FR-PORTAL-01: An applicant can view and update permitted fields on their own profile.
@@ -17,6 +19,7 @@
 - FR-PORTAL-04: An applicant can access a pass only when one has been issued.
 
 ### Application administration
+
 - FR-APP-01: Authorized staff can view applications within their permission scope.
 - FR-APP-02: Authorized reviewers can record reviews and internal notes.
 - FR-APP-03: Authorized decision-makers can perform only permitted status transitions.
@@ -25,12 +28,14 @@
 - FR-APP-06: Application attachments are private and authorization-checked.
 
 ### Communications
+
 - FR-COM-01: The system sends approved transactional notifications for configured events.
 - FR-COM-02: Email delivery attempts and outcomes are recorded without storing unnecessary sensitive content.
 - FR-COM-03: Failed notifications can be retried without repeating the underlying business action.
 - FR-COM-04: Only authorized roles can send operational communications.
 
 ### Passes and check-in
+
 - FR-PASS-01: Only approved participants can receive an active pass.
 - FR-PASS-02: Pass tokens are random, unguessable, and validated server-side.
 - FR-PASS-03: Authorized staff can revoke and reissue passes.
@@ -40,6 +45,7 @@
 - FR-CHECK-04: Check-in records identify the staff account and time of action.
 
 ### Administration and audit
+
 - FR-ADMIN-01: Administrators can assign roles through an authorized workflow.
 - FR-ADMIN-02: Role assignment and other sensitive actions are audited.
 - FR-ADMIN-03: Staff can access only the administrative modules granted by their permissions.
@@ -67,6 +73,7 @@
 ## 3. Operational requirements to quantify
 
 The organizers and technical owner must set measurable targets for:
+
 - Expected total applications and peak concurrent users.
 - Availability during registration and event check-in.
 - Maximum acceptable page and API response times.

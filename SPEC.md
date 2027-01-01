@@ -5,6 +5,7 @@
 Miss African Essence 2027 is an event platform intended to support event communication and the participant lifecycle through a single web application.
 
 The platform will provide:
+
 1. A public-facing event website.
 2. A participant registration and application experience.
 3. A secure participant portal.
@@ -15,28 +16,30 @@ The event organizers must confirm the official event identity, dates, venue, eli
 
 ## 2. Users and roles
 
-| Role | Intended access |
-|---|---|
-| Visitor | Public pages and explicitly published content |
+| Role                    | Intended access                                                      |
+| ----------------------- | -------------------------------------------------------------------- |
+| Visitor                 | Public pages and explicitly published content                        |
 | Applicant / Participant | Own profile, own application, status, messages, and pass if approved |
-| Reviewer | Assigned applications and review actions |
-| Application Manager | Application queue, assignment, decisions, and applicant records |
-| Communications Manager | Approved email communications and templates |
-| Event Manager | Event configuration, approved delegate content, and event operations |
-| Check-in Staff | QR validation and check-in functions only |
-| Super Admin | User roles, system configuration, and full administrative oversight |
+| Reviewer                | Assigned applications and review actions                             |
+| Application Manager     | Application queue, assignment, decisions, and applicant records      |
+| Communications Manager  | Approved email communications and templates                          |
+| Event Manager           | Event configuration, approved delegate content, and event operations |
+| Check-in Staff          | QR validation and check-in functions only                            |
+| Super Admin             | User roles, system configuration, and full administrative oversight  |
 
 Permissions must be granular. A role must not automatically grant access to unrelated private data. Final role names and permission boundaries require organizer approval.
 
 ## 3. Core user journeys
 
 ### 3.1 Public visitor
+
 - Visit the home page.
 - Read confirmed event information, FAQs, and announcements.
 - View delegate profiles only after they have been approved for publication.
 - Find the official registration route and contact information.
 
 ### 3.2 Applicant
+
 - Create an account and verify email.
 - Complete the application form.
 - Save a draft if draft support is enabled.
@@ -46,6 +49,7 @@ Permissions must be granular. A role must not automatically grant access to unre
 - Access a QR pass only after approval and pass issuance.
 
 ### 3.3 Reviewer and application manager
+
 - Sign in with an authorized staff account.
 - View only records permitted by their role and assignment.
 - Review submitted information and permitted attachments.
@@ -54,6 +58,7 @@ Permissions must be granular. A role must not automatically grant access to unre
 - Preserve a timestamped history of important actions.
 
 ### 3.4 Check-in staff
+
 - Sign in with a restricted staff account.
 - Scan a QR code or enter a verification code through an approved fallback.
 - Receive a clear valid, invalid, revoked, or already-checked-in result.
@@ -88,6 +93,7 @@ The organizers must approve the final states, allowed transitions, who can perfo
 ## 6. Initial release boundaries
 
 ### In scope
+
 - Responsive public website.
 - Registration and application submission.
 - Participant authentication and portal.
@@ -100,6 +106,7 @@ The organizers must approve the final states, allowed transitions, who can perfo
 - Basic operational reporting.
 
 ### Out of scope unless separately approved
+
 - Public voting or audience voting.
 - Paid ticket sales, payment processing, or refunds.
 - Public scoring, judging, or leaderboards.
@@ -125,6 +132,7 @@ The organizers must approve the final states, allowed transitions, who can perfo
 ## 8. Decisions required from event organizers
 
 Do not assume answers to these items:
+
 - Official event name, brand assets, description, dates, timezone, and venue.
 - Organizer legal entity and official contact channels.
 - Participant eligibility, age requirements, geography, and application window.

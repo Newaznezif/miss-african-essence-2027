@@ -70,4 +70,4 @@ Portal, administration, scanner and registration pages are informational placeho
 
 ## Verification status
 
-The pinned CLI validated supabase/config.jsonc locally. Local startup could not run because Docker/Podman was unavailable. The separate CI job attempts startup, status, local reset and migration listing on Ubuntu. Its result must be checked on the pull request. This verifies an empty baseline until application migrations are approved.
+The pinned CLI validated supabase/config.jsonc locally. Local startup could not run because Docker/Podman was unavailable. The separate CI job attempts startup, status, local reset and migration listing on Ubuntu. The [main workflow run](https://github.com/NewazNezif/miss-african-essence-2027/actions/runs/53185441369) completed successfully, including startup, status, local reset, migration listing and cleanup. This verifies an empty baseline until application migrations are approved.

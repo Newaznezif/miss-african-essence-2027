@@ -7,6 +7,7 @@ Protect applicant and participant information, prevent unauthorized administrati
 ## 2. Threat areas
 
 The implementation must consider:
+
 - Account takeover, weak authentication, and session theft.
 - Broken access control and insecure direct object references.
 - Unauthorized access to application documents.
@@ -68,6 +69,7 @@ The implementation must consider:
 ## 7. Privacy
 
 Before collecting real applicant data, obtain approval for:
+
 - A clear privacy notice and collection purpose.
 - Minimum necessary form fields.
 - Public profile and image consent.
@@ -82,6 +84,7 @@ Do not assume a particular jurisdictional compliance regime without legal review
 ## 8. Audit and monitoring
 
 Audit sensitive events, including:
+
 - Role assignment and removal.
 - Application status changes and decisions.
 - Access to or changes in sensitive application records where appropriate.
@@ -94,6 +97,7 @@ Logs must not contain passwords, raw tokens, full identity documents, or unneces
 ## 9. Production readiness gate
 
 Do not launch until:
+
 - RLS and storage policies have been reviewed and tested.
 - Privileged accounts are secured.
 - Secrets are stored in managed environment settings.
