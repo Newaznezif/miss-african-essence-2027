@@ -104,3 +104,7 @@ The sequence below is a proposed delivery plan. Do not treat a phase as complete
 ## Phase 8 — Post-launch improvements
 
 Prioritize enhancements using actual usage, support feedback, and operational evidence. Optional features such as voting, ticketing, payment, or public judging must go through separate scope, integrity, privacy, and security review.
+
+## Current implementation status
+
+Phase 1 is partially complete. The application, public pages, checks, environment parsing and migration directory are present. Supabase SSR clients, session refresh and a reproducible local migration setup remain outstanding. No migrations have been applied. Phases 2–7 remain future work.
