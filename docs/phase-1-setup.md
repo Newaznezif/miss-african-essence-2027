@@ -1,7 +1,5 @@
 # Phase 1 local setup
 
-The application is a modular Next.js App Router foundation. Public information is maintained in `src/features/public-content`. Shared presentation components live in `src/components`. The portal, administration and scanner routes are informational placeholders in this phase.
-
 ## Run locally
 
 Use Node.js 24 and npm.
@@ -12,7 +10,7 @@ cp .env.example .env.local
 npm run dev
 ```
 
-Open http://localhost:3000. The application does not collect participant information. The Supabase values are optional for the static foundation.
+Open http://localhost:3000. The public pages work without Supabase configuration. The application validates the public environment values used for page metadata. Supabase values are optional for the current static pages.
 
 ## Checks
 
@@ -23,10 +21,49 @@ npm test
 npm run build
 ```
 
-Use `npm run format` to format the repository and `npm run format:check` to check formatting. CI runs lint, type checking, tests and the production build.
+GitHub Actions runs these checks on pull requests and pushes to main.
 
-## Configuration
+## Supabase status
 
-`NEXT_PUBLIC_APP_URL` supplies the application origin. `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` are reserved for the Supabase integration. Use local environment files for project-specific values.
+The Supabase packages are installed and the example environment lists the project URL and publishable key. Browser and server clients and the Next.js session-refresh proxy are not implemented. No authentication workflows or database schema are active.
 
-No database migrations, participant workflows, email delivery or pass issuance are included in this phase. The event date, venue, official description and application requirements await confirmation.
+## Local migration workflow
+
+The Supabase CLI is pinned as a development dependency. Install dependencies with
+`npm ci` and install and start Docker Desktop or another Docker-compatible
+container runtime. The first startup downloads container images.
+
+From the repository root:
+
+```sh
+npx supabase --version
+npx supabase start
+npx supabase status
+```
+
+The committed `supabase/config.jsonc` defines the local project. No application
+migrations or seed data exist in Phase 1. When a future migration is approved,
+create a timestamped file with `npx supabase migration new <name>`, edit the
+generated SQL, and review it before applying it locally.
+
+```sh
+npx supabase migration up --local
+npx supabase migration list --local
+```
+
+To verify a fresh replay, run the following only on the disposable local
+database. Reset discards local database changes and data.
+
+```sh
+npx supabase db reset --local
+npx supabase migration list --local
+npx supabase stop
+```
+
+With no migrations, the migration list should have no application versions.
+This workflow does not require linking a hosted project. Do not use remote
+targets for local verification.
+
+## Scope
+
+Portal, administration, scanner and registration pages are informational placeholders. No participant information is collected. Event dates, venue, official description and application requirements await organizer confirmation.

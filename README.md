@@ -1,60 +1,41 @@
 # Miss African Essence 2027
 
-A secure, maintainable digital platform for the Miss African Essence 2027 event.
+A modular Next.js application for the Miss African Essence 2027 event.
 
-## Project status
+## Current state
 
-**Phase:** Requirements and architecture foundation  
-**Application code:** Not yet initialized  
-**Repository:** Public GitHub repository
+The application includes public information pages, responsive navigation, shared presentation components, public environment validation, unit tests and CI. Portal, administration, scanner and registration pages are informational placeholders. The local Supabase CLI configuration is present. Session integration remains outstanding.
 
-The platform is planned as one modular web application with distinct public, participant, administration, and event check-in experiences.
+No participant data is collected. Event details and application requirements await organizer confirmation.
 
-## Planned capabilities
+## Local development
 
-- Public event website with event information, news, FAQs, and approved delegate profiles.
-- Participant registration and application submission.
-- Secure participant portal for application status and updates.
-- Role-based administration for reviewing and managing applications.
-- Email notifications for important application and event updates.
-- QR-based participant passes for approved participants, with server-side verification and check-in records.
+Use Node.js 24 and npm.
 
-Voting, ticket sales, payments, livestreaming, and other optional event features are **not in the initial scope**. They require explicit approval and separate requirements.
+```sh
+npm ci
+cp .env.example .env.local
+npm run dev
+```
 
-## Proposed technology
+Open http://localhost:3000.
 
-- Next.js App Router and TypeScript
-- Supabase: PostgreSQL, Authentication, and private Storage
-- Tailwind CSS and shadcn/ui
-- Zod and React Hook Form
-- Resend for transactional email
-- QR generation and server-side verification
-- Vitest and Playwright for testing
-- Vercel or another approved production host
+```sh
+npm run lint
+npm run typecheck
+npm test
+npm run build
+```
 
-This is a proposed baseline, not a commitment to a specific hosting plan. Confirm current pricing, usage limits, data residency, privacy, and operational requirements before production deployment.
+## Documentation
 
-## Repository guide
+- [Phase 1 setup](docs/phase-1-setup.md)
+- [Architecture](docs/architecture.md)
+- [Requirements](docs/requirements.md)
+- [Database design](docs/database-design.md)
+- [Security and privacy baseline](docs/security.md)
+- [Development roadmap](docs/development-roadmap.md)
+- [Product specification](SPEC.md)
+- [Contributor instructions](AGENTS.md)
 
-- `AGENTS.md` — instructions for AI coding agents and contributors
-- `SPEC.md` — product scope and acceptance criteria
-- `docs/architecture.md` — application architecture
-- `docs/requirements.md` — functional and non-functional requirements
-- `docs/database-design.md` — proposed data model
-- `docs/security.md` — security and privacy baseline
-- `docs/development-roadmap.md` — phased implementation plan
-- `supabase/migrations/` — versioned database migrations (to be added)
-- `src/` — application source (to be added)
-- `tests/` — automated tests (to be added)
-
-## Getting started
-
-The application has not yet been scaffolded. Read `SPEC.md` and `AGENTS.md` before implementation. Do not invent event facts, policies, dates, fees, eligibility criteria, or legal terms; keep unknown values configurable and clearly marked for confirmation.
-
-## Security
-
-Never commit secrets, API keys, real participant records, identity documents, private application files, or production data. Use `.env.example` for variable names and placeholders only. All sensitive data access must be authorized on the server and enforced by database/storage policies.
-
-## Contribution workflow
-
-Use focused branches and pull requests. Run formatting, linting, type checks, tests, and production build checks before merging. Protect `main` when branch protection and CI are configured.
+Voting, ticket sales, payments and livestreaming are outside the approved scope.
