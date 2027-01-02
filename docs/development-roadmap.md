@@ -5,6 +5,7 @@ The sequence below is a proposed delivery plan. Do not treat a phase as complete
 ## Phase 0 — Confirm requirements
 
 **Deliverables**
+
 - Confirmed event identity, dates, venue, organizer contacts, and brand assets.
 - Approved applicant eligibility and application fields.
 - Approved review stages and decision authority.
@@ -18,6 +19,7 @@ The sequence below is a proposed delivery plan. Do not treat a phase as complete
 ## Phase 1 — Repository and application foundation
 
 **Deliverables**
+
 - Next.js App Router application with strict TypeScript.
 - Tailwind CSS and accessible component foundation.
 - Environment variable validation and safe configuration.
@@ -31,6 +33,7 @@ The sequence below is a proposed delivery plan. Do not treat a phase as complete
 ## Phase 2 — Identity and authorization
 
 **Deliverables**
+
 - Applicant and staff authentication.
 - Email verification and account recovery.
 - Role and permission model.
@@ -43,6 +46,7 @@ The sequence below is a proposed delivery plan. Do not treat a phase as complete
 ## Phase 3 — Application lifecycle
 
 **Deliverables**
+
 - Configurable registration form.
 - Draft and submission workflow.
 - Private document upload if required.
@@ -56,6 +60,7 @@ The sequence below is a proposed delivery plan. Do not treat a phase as complete
 ## Phase 4 — Communications
 
 **Deliverables**
+
 - Approved email templates.
 - Transactional notification outbox and retry handling.
 - Delivery status and safe operational visibility.
@@ -66,6 +71,7 @@ The sequence below is a proposed delivery plan. Do not treat a phase as complete
 ## Phase 5 — Public event content
 
 **Deliverables**
+
 - Approved event pages and FAQs.
 - Announcement management.
 - Delegate profile approval and publication workflow.
@@ -77,6 +83,7 @@ The sequence below is a proposed delivery plan. Do not treat a phase as complete
 ## Phase 6 — QR passes and check-in
 
 **Deliverables**
+
 - Secure token issuance and hash storage.
 - Participant pass page and QR rendering.
 - Server-side verification endpoint.
@@ -90,6 +97,7 @@ The sequence below is a proposed delivery plan. Do not treat a phase as complete
 ## Phase 7 — Hardening and launch
 
 **Deliverables**
+
 - End-to-end tests for critical journeys.
 - Accessibility and mobile testing.
 - Security review and dependency audit.

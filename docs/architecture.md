@@ -8,20 +8,20 @@ This is a proposed architecture. Validate it against team skills, hosting terms,
 
 ## 2. Proposed stack
 
-| Layer | Proposed technology | Responsibility |
-|---|---|---|
-| Web application | Next.js App Router, TypeScript | Public pages, portals, server-rendered routes, server actions/handlers |
-| UI | Tailwind CSS, shadcn/ui | Responsive and accessible components |
-| Validation | Zod | Runtime validation of untrusted inputs |
-| Forms | React Hook Form | Client-side form state and UX |
-| Database | Supabase PostgreSQL | Relational data, constraints, transactions |
-| Authentication | Supabase Auth | User identity and sessions |
-| File storage | Supabase Storage | Private application documents |
-| Email | Resend | Transactional notifications |
-| QR | QR generation library | Render pass QR from an opaque verification URL |
-| Unit/integration tests | Vitest | Domain logic and service tests |
-| End-to-end tests | Playwright | Critical browser workflows |
-| Hosting | Vercel or approved alternative | Web deployment and runtime |
+| Layer                  | Proposed technology            | Responsibility                                                         |
+| ---------------------- | ------------------------------ | ---------------------------------------------------------------------- |
+| Web application        | Next.js App Router, TypeScript | Public pages, portals, server-rendered routes, server actions/handlers |
+| UI                     | Tailwind CSS, shadcn/ui        | Responsive and accessible components                                   |
+| Validation             | Zod                            | Runtime validation of untrusted inputs                                 |
+| Forms                  | React Hook Form                | Client-side form state and UX                                          |
+| Database               | Supabase PostgreSQL            | Relational data, constraints, transactions                             |
+| Authentication         | Supabase Auth                  | User identity and sessions                                             |
+| File storage           | Supabase Storage               | Private application documents                                          |
+| Email                  | Resend                         | Transactional notifications                                            |
+| QR                     | QR generation library          | Render pass QR from an opaque verification URL                         |
+| Unit/integration tests | Vitest                         | Domain logic and service tests                                         |
+| End-to-end tests       | Playwright                     | Critical browser workflows                                             |
+| Hosting                | Vercel or approved alternative | Web deployment and runtime                                             |
 
 Do not assume free hosting tiers are suitable for a public production event. Confirm current commercial terms, limits, support, privacy, and service-level needs.
 
@@ -128,6 +128,7 @@ Never rely solely on middleware, client-side route guards, hidden controls, or U
 Email is an external side effect. Do not let a temporary email-provider failure roll back a successfully submitted application.
 
 Recommended flow:
+
 - Commit the application/status change and a notification job/outbox record.
 - A retryable server process sends the email.
 - Record provider message ID, attempt count, result, and safe error metadata.
@@ -148,6 +149,7 @@ A dedicated queue is not required for the first version unless throughput or rel
 ## 9. Deployment topology
 
 Initial production topology:
+
 - One Next.js deployment.
 - One Supabase project with production database, Auth, and Storage.
 - One transactional email provider account.

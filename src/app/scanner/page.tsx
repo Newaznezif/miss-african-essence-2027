@@ -1,11 +1,5 @@
-import { ContentPage } from "@/components/content-page";
-export const metadata = { title: "Event scanner" };
+import { ScannerView } from "@/features/demo/scanner";
+export const metadata = { title: "Check-in demo" };
 export default function Page() {
-  return (
-    <ContentPage
-      label="Event operations"
-      title="Event scanner"
-      description="Check-in tools are not available in Phase 1."
-    />
-  );
+  return <ScannerView />;
 }

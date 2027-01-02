@@ -1,11 +1,5 @@
-import { ContentPage } from "@/components/content-page";
-export const metadata = { title: "Registration" };
+import { DemoEntry } from "@/features/demo/entry";
+export const metadata = { title: "Registration preview" };
 export default function Page() {
-  return (
-    <ContentPage
-      label="Participant information"
-      title="Registration"
-      description="Registration is not open through this website yet. Application details require organizer confirmation."
-    />
-  );
+  return <DemoEntry kind="register" />;
 }

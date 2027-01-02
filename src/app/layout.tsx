@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { parsePublicEnv } from "@/lib/config/public-env";
+import { DemoProvider } from "@/features/demo/provider";
 import "./globals.css";
+import "./demo.css";
 const environment = parsePublicEnv({
   NEXT_PUBLIC_APP_URL: process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000",
   NEXT_PUBLIC_SUPABASE_URL: process.env.NEXT_PUBLIC_SUPABASE_URL,
@@ -22,7 +24,9 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           Skip to content
         </a>
         <SiteHeader />
-        <main id="main">{children}</main>
+        <DemoProvider>
+          <main id="main">{children}</main>
+        </DemoProvider>
         <SiteFooter />
       </body>
     </html>
