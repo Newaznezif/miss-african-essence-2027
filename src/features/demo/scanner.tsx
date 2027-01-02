@@ -3,6 +3,12 @@ import { useState } from "react";
 import { useDemo } from "./provider";
 import { Dialog, Empty, Workspace } from "@/components/demo-ui";
 type Result = "Valid" | "Invalid" | "Revoked" | "Already checked in";
+const resultGuidance: Record<Result, string> = {
+  Valid: "The sample pass is ready for a demo check-in.",
+  Invalid: "The sample reference was not recognized. Check it and try again.",
+  Revoked: "This sample pass has been revoked. Check-in is unavailable.",
+  "Already checked in": "This sample pass has already been used.",
+};
 export function ScannerView({ history = false }: { history?: boolean }) {
   const [result, setResult] = useState<Result | null>(null);
   const { checkIns: records, addCheckIn } = useDemo();
@@ -50,9 +56,14 @@ export function ScannerView({ history = false }: { history?: boolean }) {
               </select>
             </label>
             {result && (
-              <div className="panel" role="status">
+              <div
+                className={
+                  result === "Valid" ? "scan-result scan-valid" : "scan-result scan-warning"
+                }
+                role="status"
+              >
                 <h3>{result} demo pass</h3>
-                <p>Illustrative result only.</p>
+                <p>{resultGuidance[result]}</p>
                 {result === "Valid" && (
                   <button className="action" onClick={() => setConfirm(true)}>
                     Confirm check-in demo

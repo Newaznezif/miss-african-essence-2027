@@ -9,6 +9,8 @@ type DemoContextValue = {
   draft: DemoApplication | undefined;
   checkIns: string[];
   addCheckIn: (id: string) => void;
+  profileName: string;
+  setProfileName: (name: string) => void;
   notice: string;
   notify: (message: string) => void;
 };
@@ -16,6 +18,7 @@ const DemoContext = createContext<DemoContextValue | null>(null);
 export function DemoProvider({ children }: { children: ReactNode }) {
   const [applications, setApplications] = useState(initialApplications);
   const [notice, setNotice] = useState("");
+  const [profileName, setProfileName] = useState("Demo Participant");
   const [checkIns, setCheckIns] = useState<string[]>([]);
   const addCheckIn = (id: string) =>
     setCheckIns((items) => (items.includes(id) ? items : [...items, id]));
@@ -32,6 +35,8 @@ export function DemoProvider({ children }: { children: ReactNode }) {
     <DemoContext.Provider
       value={{
         applications,
+        profileName,
+        setProfileName,
         update,
         saveDraft,
         checkIns,
