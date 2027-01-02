@@ -6,6 +6,7 @@ const navigation = [
   { label: "Home", href: "/" },
   { label: "About", href: "/about" },
   { label: "Event", href: "/event" },
+  { label: "Culture", href: "/culture" },
   { label: "FAQ", href: "/faq" },
 ];
 export function SiteHeader() {
