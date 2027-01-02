@@ -4,9 +4,9 @@ import { ActionLink, Badge, Empty, Workspace } from "@/components/demo-ui";
 import { useDemo } from "./provider";
 import { ApplicationWizard } from "./wizard";
 export function PortalView({ section = [] }: { section?: string[] }) {
-  const { draft, notify } = useDemo();
+  const { draft, notify, profileName, setProfileName } = useDemo();
   const [editing, setEditing] = useState(false);
-  const [name, setName] = useState("Demo Participant");
+  const [name, setName] = useState(profileName);
   const route = section.join("/");
   let content;
   if (route === "application/new" || route === "application/edit" || route === "application")
@@ -64,8 +64,9 @@ export function PortalView({ section = [] }: { section?: string[] }) {
             className="action"
             disabled={!editing || !name.trim()}
             onClick={() => {
+              setProfileName(name.trim());
               setEditing(false);
-              notify("Demo profile updated for this view.");
+              notify("Demo profile updated for this session.");
             }}
           >
             Save demo settings

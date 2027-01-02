@@ -5,6 +5,8 @@ import { parsePublicEnv } from "@/lib/config/public-env";
 import { DemoProvider } from "@/features/demo/provider";
 import "./globals.css";
 import "./demo.css";
+import "./refinement.css";
+import "./scan-refinement.css";
 const environment = parsePublicEnv({
   NEXT_PUBLIC_APP_URL: process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000",
   NEXT_PUBLIC_SUPABASE_URL: process.env.NEXT_PUBLIC_SUPABASE_URL,

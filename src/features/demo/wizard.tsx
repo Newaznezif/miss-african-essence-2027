@@ -44,6 +44,15 @@ export function ApplicationWizard() {
   return (
     <>
       <h1>Application wizard</h1>
+      <p className="step-caption">
+        Step {step + 1} of {steps.length} · {steps[step]}
+      </p>
+      <progress
+        className="step-progress"
+        value={step + 1}
+        max={steps.length}
+        aria-label="Application progress"
+      />
       <ol className="steps">
         {steps.map((label, index) => (
           <li key={label} aria-current={step === index ? "step" : undefined}>
@@ -126,7 +135,18 @@ export function ApplicationWizard() {
           <dl>
             {Object.entries(fields).map(([key, value]) => (
               <div key={key}>
-                <dt>{key}</dt>
+                <dt>
+                  {
+                    {
+                      name: "Display name",
+                      region: "Region",
+                      email: "Email",
+                      bio: "Biography",
+                      response: "Sample response",
+                      document: "Document",
+                    }[key]
+                  }
+                </dt>
                 <dd>{value}</dd>
               </div>
             ))}

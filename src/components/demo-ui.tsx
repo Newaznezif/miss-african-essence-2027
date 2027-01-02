@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useRef, type ReactNode } from "react";
 import type { ApplicationStatus } from "@/features/demo/data";
 export function ActionLink({
@@ -89,28 +90,49 @@ export function Workspace({
             ["History", "/scanner/history"],
             ["Administration", "/admin"],
           ];
+  const pathname = usePathname();
+  const title =
+    area === "portal" ? "Participant" : area === "admin" ? "Administration" : "Event operations";
+  const current =
+    links.find(
+      ([, href]) =>
+        pathname === href ||
+        (href !== "/portal" &&
+          href !== "/admin" &&
+          href !== "/scanner" &&
+          pathname.startsWith(href + "/")),
+    )?.[0] ?? "Overview";
+  const navigation = (
+    <nav aria-label="Workspace navigation">
+      {links.map(([label, href]) => (
+        <Link
+          key={href}
+          href={href}
+          aria-current={pathname === href ? "page" : undefined}
+          onClick={(event) => event.currentTarget.closest("details")?.removeAttribute("open")}
+        >
+          {label}
+        </Link>
+      ))}
+    </nav>
+  );
   return (
     <div className="workspace">
       <aside className="workspace-nav">
-        <p className="eyebrow">
-          {area === "portal"
-            ? "Participant"
-            : area === "admin"
-              ? "Administration"
-              : "Event operations"}
-        </p>
-        <nav aria-label="Workspace navigation">
-          {links.map(([label, href]) => (
-            <Link key={href} href={href}>
-              {label}
-            </Link>
-          ))}
-        </nav>
+        <p className="eyebrow">{title}</p>
+        {navigation}
         <Link href="/" className="back-site">
           ← Public website
         </Link>
       </aside>
       <div className="workspace-main">
+        <details className="workspace-mobile-nav">
+          <summary>
+            <span>{title}</span>
+            <strong>{current} ▾</strong>
+          </summary>
+          {navigation}
+        </details>
         <DemoBanner />
         {children}
       </div>

@@ -3,6 +3,7 @@ import { useState } from "react";
 import { ActionLink, Badge, Dialog, Empty, Workspace } from "@/components/demo-ui";
 import { statuses, type ApplicationStatus } from "./data";
 import { useDemo } from "./provider";
+import { filterApplications } from "./application-filter";
 export function AdminView({ section = [] }: { section?: string[] }) {
   const { applications, update, notify } = useDemo();
   const [query, setQuery] = useState("");
@@ -16,11 +17,7 @@ export function AdminView({ section = [] }: { section?: string[] }) {
     section[0] === "applications" && section[1]
       ? applications.find((a) => a.id === section[1])
       : undefined;
-  const filtered = applications.filter(
-    (a) =>
-      (a.name + " " + a.id).toLowerCase().includes(query.toLowerCase()) &&
-      (filter === "All" || a.status === filter),
-  );
+  const filtered = filterApplications(applications, query, filter);
   let content;
   if (route === "login")
     content = (
@@ -160,14 +157,14 @@ export function AdminView({ section = [] }: { section?: string[] }) {
                 <tbody>
                   {filtered.slice(page * 3, page * 3 + 3).map((a) => (
                     <tr key={a.id}>
-                      <td>{a.id}</td>
-                      <td>{a.name || "Untitled"}</td>
-                      <td>
+                      <td data-label="Reference">{a.id}</td>
+                      <td data-label="Applicant">{a.name || "Untitled"}</td>
+                      <td data-label="Status">
                         <Badge status={a.status} />
                       </td>
-                      <td>
+                      <td data-label="Review">
                         <ActionLink href={"/admin/applications/" + a.id} secondary>
-                          View
+                          Review
                         </ActionLink>
                       </td>
                     </tr>
@@ -196,7 +193,19 @@ export function AdminView({ section = [] }: { section?: string[] }) {
             </div>
           </>
         ) : (
-          <Empty>No matching demo records.</Empty>
+          <Empty>
+            No matching demo records.{" "}
+            <button
+              className="text-action"
+              onClick={() => {
+                setQuery("");
+                setFilter("All");
+                setPage(0);
+              }}
+            >
+              Clear filters
+            </button>
+          </Empty>
         )}
       </>
     );
