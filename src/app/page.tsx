@@ -17,9 +17,14 @@ export default function HomePage() {
           <p className="hero-description">
             A contemporary celebration of African culture, identity and expression.
           </p>
-          <Link className="primary-link" href="/about">
-            Explore the vision <span aria-hidden="true">↗</span>
-          </Link>
+          <div className="actions">
+            <Link className="primary-link" href="/how-to-apply">
+              Explore participation <span aria-hidden="true">↗</span>
+            </Link>
+            <Link className="primary-link" href="/about">
+              Explore the vision <span aria-hidden="true">↗</span>
+            </Link>
+          </div>
         </div>
         <div className="hero-art">
           <EssenceArt />
@@ -33,6 +38,18 @@ export default function HomePage() {
           <p>Explore the event vision and find the latest information as details are confirmed.</p>
         </div>
       </section>
+      <section className="information-body">
+        <p className="eyebrow">Participation</p>
+        <h2>Your journey</h2>
+        <ol>
+          <li>Explore the event information.</li>
+          <li>Review the application preview.</li>
+          <li>Explore the fictional participant workspace.</li>
+        </ol>
+        <Link href="/register" className="action">
+          Open registration preview
+        </Link>
+      </section>
       <section className="details-section" aria-label="Event information">
         <div className="detail-card">
           <span className="card-index">01</span>
@@ -43,7 +60,7 @@ export default function HomePage() {
         <div className="detail-card">
           <span className="card-index">02</span>
           <h3>Questions</h3>
-          <p>Find answers about the platform and upcoming information.</p>
+          <p>Is registration open? Official application details are awaiting confirmation.</p>
           <Link href="/faq">Read the FAQ →</Link>
         </div>
       </section>

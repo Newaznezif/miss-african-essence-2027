@@ -6,6 +6,8 @@ const navigation = [
   { label: "About", href: "/about" },
   { label: "Event", href: "/event" },
   { label: "FAQ", href: "/faq" },
+  { label: "Apply", href: "/how-to-apply" },
+  { label: "Portal", href: "/login" },
 ];
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
