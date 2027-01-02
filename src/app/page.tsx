@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { EssenceArt } from "@/components/essence-art";
+import { FeaturedPhotography } from "@/features/photography/featured";
+import { PhotographyGallery } from "@/features/photography/gallery";
 export default function HomePage() {
   return (
     <>
@@ -26,10 +27,7 @@ export default function HomePage() {
             </Link>
           </div>
         </div>
-        <div className="hero-art">
-          <EssenceArt />
-          <p>01 / Cultural expression</p>
-        </div>
+        <FeaturedPhotography />
       </section>
       <section className="intro-section">
         <p className="eyebrow">The experience</p>
@@ -78,6 +76,7 @@ export default function HomePage() {
           ))}
         </div>
       </section>
+      <PhotographyGallery title="The editorial collection" />
       <section className="details-section" aria-label="Event information">
         <div className="detail-card">
           <span className="card-index">Information</span>

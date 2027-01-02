@@ -6,6 +6,8 @@ export function SiteFooter() {
       links: [
         ["About", "/about"],
         ["Event", "/event"],
+        ["Culture", "/culture"],
+        ["Fashion", "/fashion"],
         ["Delegates", "/delegates"],
         ["News", "/news"],
       ],
